@@ -1,0 +1,76 @@
+backend:
+  name: github
+  repo: lrfutsal/SITE
+  branch: main
+
+site_url: https://lrfutsal.com.br
+display_url: https://lrfutsal.com.br
+locale: pt
+
+media_folder: img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: conteudo
+    label: Conteúdo do site
+    files:
+      - name: noticias
+        label: Notícias
+        file: noticias.json
+        fields:
+          - label: Notícias
+            name: itens
+            widget: list
+            label_singular: notícia
+            add_to_top: true
+            summary: "{{fields.data}} - {{fields.titulo}}"
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Data, name: data, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD" }
+              - { label: Foto, name: foto, widget: image, required: false }
+              - { label: Resumo (uma frase), name: resumo, widget: text }
+              - { label: Texto completo, name: texto, widget: text, hint: "Use uma linha em branco para separar os parágrafos." }
+
+      - name: times
+        label: Times filiados
+        file: times.json
+        fields:
+          - label: Times
+            name: itens
+            widget: list
+            label_singular: time
+            summary: "{{fields.nome}}"
+            fields:
+              - { label: Nome do time, name: nome, widget: string }
+              - { label: Comunidade / bairro, name: local, widget: string, hint: "Ex.: Bairro Soledade, São Rafael/RN" }
+              - { label: Escudo, name: escudo, widget: image, required: false, hint: "Sem escudo, o site mostra as iniciais do time." }
+
+      - name: diretoria
+        label: Diretoria
+        file: diretoria.json
+        fields:
+          - label: Diretores
+            name: itens
+            widget: list
+            label_singular: diretor
+            summary: "{{fields.cargo}} - {{fields.nome}}"
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - { label: Cargo, name: cargo, widget: string }
+              - { label: Foto, name: foto, widget: image, required: false }
+
+      - name: liga
+        label: Dados da liga
+        file: liga.json
+        fields:
+          - { label: Nome da liga, name: nome, widget: string }
+          - { label: Cidade, name: cidade, widget: string }
+          - { label: Ano de fundação, name: fundacao, widget: number, value_type: int }
+          - { label: Categorias, name: categorias, widget: number, value_type: int }
+          - { label: Atletas cadastrados, name: atletas, widget: number, value_type: int }
+          - { label: CNPJ, name: cnpj, widget: string }
+          - { label: E-mail, name: email, widget: string }
+          - { label: Instagram (sem o @), name: instagram, widget: string }
+          - { label: WhatsApp (com DDD, opcional), name: whatsapp, widget: string, required: false }
+          - { label: Texto da página inicial, name: chamada, widget: text }
+          - { label: Texto da página A Liga, name: apresentacao, widget: text, hint: "Use uma linha em branco para separar os parágrafos." }

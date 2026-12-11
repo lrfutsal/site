@@ -1,0 +1,18 @@
+{
+  "itens": [
+    {
+      "titulo": "Reunião com o Prefeito e a Secretária de Esportes de São Rafael",
+      "data": "2026-05-06",
+      "foto": "/reuniao-prefeito.jpg",
+      "resumo": "A diretoria da LRF se reuniu com o prefeito e a secretária de Esportes do município.",
+      "texto": "A diretoria da Liga Rafaelense de Futsal esteve reunida com o prefeito e a secretária de Esportes de São Rafael."
+    },
+    {
+      "titulo": "Reunião da Diretoria com Vereadores do Município",
+      "data": "2026-05-04",
+      "foto": "/reuniao-vereadores.jpg",
+      "resumo": "A diretoria da LRF se reuniu com vereadores de São Rafael.",
+      "texto": "A diretoria da Liga Rafaelense de Futsal esteve reunida com vereadores do município."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+/liga.json
+  Cache-Control: no-cache
+/times.json
+  Cache-Control: no-cache
+/diretoria.json
+  Cache-Control: no-cache
+/noticias.json
+  Cache-Control: no-cache
+/admin
+  X-Robots-Tag: noindex
+/admin.html
+  X-Robots-Tag: noindex
