@@ -1,8 +1,24 @@
 {
   "itens": [
-    { "nome": "Real Madrid", "local": "São Rafael/RN", "escudo": "" },
-    { "nome": "Serra Branca F.C", "local": "Comunidade Serra Branca, São Rafael/RN", "escudo": "/serra-branca.jpg" },
-    { "nome": "Serrote F.C", "local": "Comunidade Serrote, São Rafael/RN", "escudo": "/serrote.jpg" },
-    { "nome": "Soledade F.C", "local": "Bairro Soledade, São Rafael/RN", "escudo": "/soledade.jpg" }
+    {
+      "nome": "Real Madrid",
+      "local": "São Rafael/RN",
+      "escudo": "/img/uploads/Logo Real Madrid.jpeg"
+    },
+    {
+      "nome": "Serra Branca F.C",
+      "local": "Comunidade Serra Branca, São Rafael/RN",
+      "escudo": "/serra-branca.jpg"
+    },
+    {
+      "nome": "Serrote F.C",
+      "local": "Comunidade Serrote, São Rafael/RN",
+      "escudo": "/serrote.jpg"
+    },
+    {
+      "nome": "Soledade F.C",
+      "local": "Bairro Soledade, São Rafael/RN",
+      "escudo": "/soledade.jpg"
+    }
   ]
 }
