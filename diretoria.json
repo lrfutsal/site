@@ -1,7 +1,44 @@
 {
   "itens": [
-    { "nome": "Paulo Rogério dos Santos", "cargo": "Presidente", "foto": "" },
-    { "nome": "Leodecio Luciano de Lima", "cargo": "Vice-Presidente", "foto": "" },
-    { "nome": "Elberton Rodrigues Costa da Silveira", "cargo": "1º Secretário", "foto": "" }
+    {
+      "nome": "Paulo Rogério dos Santos",
+      "cargo": "Presidente",
+      "foto": ""
+    },
+    {
+      "nome": "Leodecio Luciano de Lima",
+      "cargo": "Vice-Presidente",
+      "foto": ""
+    },
+    {
+      "nome": "Elberton Rodrigues Costa da Silveira",
+      "cargo": "1º Secretário",
+      "foto": ""
+    },
+    {
+      "nome": "Wilson Rodrigues de Souza",
+      "cargo": "2° Secretário",
+      "foto": ""
+    },
+    {
+      "nome": "Aldefran Ruan da Silva Souza",
+      "cargo": "1° Tesoureiro",
+      "foto": ""
+    },
+    {
+      "nome": "Edivan de Oliveira Dantas",
+      "cargo": "2° Tesoureiro",
+      "foto": ""
+    },
+    {
+      "nome": "Jesse Antônio Soares Lima; Rafael Antônio Pinheiro de Macêdo e Manoel Soares do Nascimento",
+      "cargo": "Titulares do Conselho Fiscal",
+      "foto": ""
+    },
+    {
+      "nome": "Jainê Fonseca de Melo; Gildeone Jerônimo de Souza e Thiago Luiz de Oliveira",
+      "cargo": "Suplentes do Conselho Fiscal",
+      "foto": ""
+    }
   ]
 }
