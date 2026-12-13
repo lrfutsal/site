@@ -61,11 +61,26 @@
   function cartaoNoticia(n, completo) {
     var foto = n.foto ? '<img src="' + esc(n.foto) + '" alt="" loading="lazy">' : '';
     var fim = completo
-      ? (n.texto ? '<details><summary>Ler notícia completa</summary><div class="texto">' + paragrafos(n.texto) + '</div></details>' : '')
+      ? (n.texto ? '<details><summary>Ler notícia completa</summary><div class="texto">' + paragrafos(n.texto) + '</div></details>' : '') + botoesCompartilhar(n)
       : '<a class="ler" href="noticias.html#' + esc(idNoticia(n)) + '">Ler notícia</a>';
     return '<article class="noticia" id="' + esc(idNoticia(n)) + '">' + foto +
       '<div class="corpo"><time datetime="' + esc(n.data) + '">' + esc(dataBR(n.data)) + '</time>' +
       '<h3>' + esc(n.titulo) + '</h3>' + (n.resumo ? '<p>' + esc(n.resumo) + '</p>' : '') + fim + '</div></article>';
+  }
+  function linkNoticia(n) { return location.origin + location.pathname + '#' + idNoticia(n); }
+  function botoesCompartilhar(n) {
+    var url = linkNoticia(n), msg = n.titulo + ' ' + url;
+    return '<div class="compartilhar"><span>Compartilhar:</span>' +
+      '<a href="https://wa.me/?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '" target="_blank" rel="noopener">Facebook</a>' +
+      '<button type="button" class="copiar-link" data-link="' + esc(url) + '">Copiar link</button></div>';
+  }
+  function copiarLink(btn) {
+    var url = btn.getAttribute('data-link'), original = btn.textContent;
+    function feito() { btn.textContent = 'Link copiado!'; setTimeout(function () { btn.textContent = original; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(feito, function () { window.prompt('Copie o link:', url); });
+    } else { window.prompt('Copie o link:', url); }
   }
   function porData(a, b) { return String(b.data || '').localeCompare(String(a.data || '')); }
   function preencher(sel, itens, fn, vazio) {
@@ -129,7 +144,12 @@
   function paginaNoticias(noticias) {
     preencher('#noticias', noticias.sort(porData), function (n) { return cartaoNoticia(n, true); }, 'Nenhuma notícia publicada ainda.');
     var alvo = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    $('#noticias').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.copiar-link') : null;
+      if (b) copiarLink(b);
+    });
     if (alvo) {
+      alvo.classList.add('destaque');
       var d = alvo.querySelector('details');
       if (d) d.setAttribute('open', '');
       alvo.scrollIntoView();
